@@ -103,8 +103,8 @@ msgstr "Bölümler okunamıyor."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Cutefish'i Yükle"
+msgid "Install Rasbora"
+msgstr "Rasbora'i Yükle"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Geri"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Cutefish'i Dene"
+msgid "Try Rasbora"
+msgstr "Rasbora'i Dene"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Yükleyici ve yüklenen sistem bu dili kullanır."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Cutefish'e Hoş Geldiniz"
+msgid "Welcome to Rasbora"
+msgstr "Rasbora'e Hoş Geldiniz"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Cutefish'i bilgisayarınızı değiştirmeden deneyin veya şimdi yükleyin."
+msgid "Try Rasbora without changing your computer, or install it now."
+msgstr "Rasbora'i bilgisayarınızı değiştirmeden deneyin veya şimdi yükleyin."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Bir Disk Seçin"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish diskin tamamını kullanır. Üzerindeki her şey silinecek."
+msgid "Rasbora uses the whole disk. Everything on it will be erased."
+msgstr "Rasbora diskin tamamını kullanır. Üzerindeki her şey silinecek."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "{partitions} üzerindeki her şey silinecek. Bu işlem geri alınamaz."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Cutefish Yükleniyor"
+msgid "Installing Rasbora"
+msgstr "Rasbora Yükleniyor"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Tamamlanıyor…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish Yüklendi"
+msgid "Rasbora Is Installed"
+msgstr "Rasbora Yüklendi"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Cutefish'i kullanmaya başlamak için bilgisayarı yeniden başlatın ve yükleme ortamını çıkarın."
+msgid "Restart the computer and remove the installation medium to start using Rasbora."
+msgstr "Rasbora'i kullanmaya başlamak için bilgisayarı yeniden başlatın ve yükleme ortamını çıkarın."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Yükleme Başarısız Oldu"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish yüklenemedi. Ayrıntılar şurada: {path}."
+msgid "Rasbora could not be installed. The details are in {path}."
+msgstr "Rasbora yüklenemedi. Ayrıntılar şurada: {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Yeni bir bölüm tablosu oluşturulsun mu?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Cutefish yüklendiğinde {disk} üzerindeki tüm bölümler silinecek."
+msgid "Every partition on {disk} will be deleted when Rasbora is installed."
+msgstr "Rasbora yüklendiğinde {disk} üzerindeki tüm bölümler silinecek."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -454,8 +454,8 @@ msgid "New Partition"
 msgstr "Yeni Bölüm"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Cutefish'i bu bilgisayara yükleyin"
+msgid "Install Rasbora on this computer"
+msgstr "Rasbora'i bu bilgisayara yükleyin"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

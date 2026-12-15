@@ -1,5 +1,5 @@
 [Unit]
-Description=Cutefish installer
+Description=Rasbora installer
 ConditionPathExists=/run/live/medium
 
 [Service]

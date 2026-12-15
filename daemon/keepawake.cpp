@@ -39,7 +39,7 @@ void KeepAwake::hold()
                 if (m_wanted)
                     m_inhibitor = *inhibitor;
             },
-            std::string(kWhat), std::string("Cutefish Installer"), std::string("Installing the system"),
+            std::string(kWhat), std::string("Rasbora Installer"), std::string("Installing the system"),
             std::string("block"));
 }
 

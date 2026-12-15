@@ -271,7 +271,7 @@ int main(int argc, char** argv)
     // window's 32 at both ends.
     const std::vector<std::vector<std::string>> rows {
             {tr("Continue")},
-            {tr("Try Cutefish"), tr("Back"), tr("Continue")},
+            {tr("Try Rasbora"), tr("Back"), tr("Continue")},
             {tr("Partition Manually"), tr("Back"), tr("Continue")},
             {tr("Back"), tr("Install")},
             {tr("Back"), tr("Erase Disk and Install")},

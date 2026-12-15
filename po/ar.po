@@ -104,8 +104,8 @@ msgstr "تعذرت قراءة الأقسام."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "تثبيت Cutefish"
+msgid "Install Rasbora"
+msgstr "تثبيت Rasbora"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -116,8 +116,8 @@ msgid "Back"
 msgstr "السابق"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "تجربة Cutefish"
+msgid "Try Rasbora"
+msgstr "تجربة Rasbora"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -158,20 +158,20 @@ msgid "The installer and the installed system use this language."
 msgstr "يستخدم المثبّت والنظام المثبّت هذه اللغة."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "مرحبًا بك في Cutefish"
+msgid "Welcome to Rasbora"
+msgstr "مرحبًا بك في Rasbora"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "جرّب Cutefish دون تغيير حاسوبك، أو ثبّته الآن."
+msgid "Try Rasbora without changing your computer, or install it now."
+msgstr "جرّب Rasbora دون تغيير حاسوبك، أو ثبّته الآن."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "اختر قرصًا"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "يستخدم Cutefish القرص بأكمله. سيتم مسح كل ما عليه."
+msgid "Rasbora uses the whole disk. Everything on it will be erased."
+msgstr "يستخدم Rasbora القرص بأكمله. سيتم مسح كل ما عليه."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -290,8 +290,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "سيتم مسح كل شيء على {partitions}. لا يمكن التراجع عن هذا الإجراء."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "جارٍ تثبيت Cutefish"
+msgid "Installing Rasbora"
+msgstr "جارٍ تثبيت Rasbora"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -318,12 +318,12 @@ msgid "Finishing…"
 msgstr "جارٍ الإنهاء…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "تم تثبيت Cutefish"
+msgid "Rasbora Is Installed"
+msgstr "تم تثبيت Rasbora"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "أعد تشغيل الحاسوب وأزل وسيط التثبيت لبدء استخدام Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Rasbora."
+msgstr "أعد تشغيل الحاسوب وأزل وسيط التثبيت لبدء استخدام Rasbora."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -331,8 +331,8 @@ msgstr "فشل التثبيت"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "تعذر تثبيت Cutefish. التفاصيل موجودة في {path}."
+msgid "Rasbora could not be installed. The details are in {path}."
+msgstr "تعذر تثبيت Rasbora. التفاصيل موجودة في {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -443,8 +443,8 @@ msgstr "إنشاء جدول أقسام جديد؟"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "سيتم حذف كل قسم على {disk} عند تثبيت Cutefish."
+msgid "Every partition on {disk} will be deleted when Rasbora is installed."
+msgstr "سيتم حذف كل قسم على {disk} عند تثبيت Rasbora."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -455,8 +455,8 @@ msgid "New Partition"
 msgstr "قسم جديد"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "تثبيت Cutefish على هذا الحاسوب"
+msgid "Install Rasbora on this computer"
+msgstr "تثبيت Rasbora على هذا الحاسوب"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

@@ -190,7 +190,7 @@ bool InstallJob::partition()
             continue;
         const std::string name = plan.table() != "gpt"           ? std::string()
                 : partition.mountPoint == "/boot/efi"            ? "EFI"
-                : partition.mountPoint == "/"                    ? "Cutefish"
+                : partition.mountPoint == "/"                    ? "Rasbora"
                 : partition.mountPoint == installer::kMountBiosBoot ? "BIOS"
                                                                  : std::string();
         const std::string line = plan::newPartition(partition.start / sector, partition.size / sector,
@@ -228,7 +228,7 @@ bool InstallJob::partition()
             return fail("The partition " + target.device + " did not appear.");
         if (!target.format)
             continue;
-        const std::string label = target.mountPoint == "/" ? "Cutefish" : target.mountPoint == "/boot/efi" ? "EFI" : "";
+        const std::string label = target.mountPoint == "/" ? "Rasbora" : target.mountPoint == "/boot/efi" ? "EFI" : "";
         std::vector<std::string> command = mkfsCommand(target.fsType, label);
         command.push_back(target.device);
         if (!exec(command))

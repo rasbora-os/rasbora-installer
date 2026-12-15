@@ -103,8 +103,8 @@ msgstr "Impossibile leggere le partizioni."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Installa Cutefish"
+msgid "Install Rasbora"
+msgstr "Installa Rasbora"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Indietro"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Prova Cutefish"
+msgid "Try Rasbora"
+msgstr "Prova Rasbora"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Il programma di installazione e il sistema installato useranno questa lingua."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Ti diamo il benvenuto in Cutefish"
+msgid "Welcome to Rasbora"
+msgstr "Ti diamo il benvenuto in Rasbora"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Prova Cutefish senza modificare il computer, oppure installalo subito."
+msgid "Try Rasbora without changing your computer, or install it now."
+msgstr "Prova Rasbora senza modificare il computer, oppure installalo subito."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Scegli un disco"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish usa l’intero disco. Tutto il suo contenuto verrà cancellato."
+msgid "Rasbora uses the whole disk. Everything on it will be erased."
+msgstr "Rasbora usa l’intero disco. Tutto il suo contenuto verrà cancellato."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Tutto il contenuto di {partitions} verrà cancellato. L’operazione non può essere annullata."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Installazione di Cutefish"
+msgid "Installing Rasbora"
+msgstr "Installazione di Rasbora"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Completamento…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish è installato"
+msgid "Rasbora Is Installed"
+msgstr "Rasbora è installato"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Riavvia il computer e rimuovi il supporto di installazione per iniziare a usare Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Rasbora."
+msgstr "Riavvia il computer e rimuovi il supporto di installazione per iniziare a usare Rasbora."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Installazione non riuscita"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Impossibile installare Cutefish. I dettagli si trovano in {path}."
+msgid "Rasbora could not be installed. The details are in {path}."
+msgstr "Impossibile installare Rasbora. I dettagli si trovano in {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Creare una nuova tabella delle partizioni?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Tutte le partizioni di {disk} verranno eliminate durante l’installazione di Cutefish."
+msgid "Every partition on {disk} will be deleted when Rasbora is installed."
+msgstr "Tutte le partizioni di {disk} verranno eliminate durante l’installazione di Rasbora."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -454,8 +454,8 @@ msgid "New Partition"
 msgstr "Nuova partizione"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Installa Cutefish su questo computer"
+msgid "Install Rasbora on this computer"
+msgstr "Installa Rasbora su questo computer"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

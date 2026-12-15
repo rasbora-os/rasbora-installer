@@ -103,8 +103,8 @@ msgstr "Osioita ei voi lukea."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Asenna Cutefish"
+msgid "Install Rasbora"
+msgstr "Asenna Rasbora"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Takaisin"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Kokeile Cutefishiä"
+msgid "Try Rasbora"
+msgstr "Kokeile Rasboraiä"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Asennusohjelma ja asennettu järjestelmä käyttävät tätä kieltä."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Tervetuloa Cutefishiin"
+msgid "Welcome to Rasbora"
+msgstr "Tervetuloa Rasboraiin"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Kokeile Cutefishiä muuttamatta tietokonettasi tai asenna se nyt."
+msgid "Try Rasbora without changing your computer, or install it now."
+msgstr "Kokeile Rasboraiä muuttamatta tietokonettasi tai asenna se nyt."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Valitse levy"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish käyttää koko levyn. Kaikki levyllä olevat tiedot poistetaan."
+msgid "Rasbora uses the whole disk. Everything on it will be erased."
+msgstr "Rasbora käyttää koko levyn. Kaikki levyllä olevat tiedot poistetaan."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Kaikki osioilla {partitions} olevat tiedot poistetaan. Tätä ei voi kumota."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Asennetaan Cutefishiä"
+msgid "Installing Rasbora"
+msgstr "Asennetaan Rasboraiä"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Viimeistellään…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish on asennettu"
+msgid "Rasbora Is Installed"
+msgstr "Rasbora on asennettu"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Aloita Cutefishin käyttö käynnistämällä tietokone uudelleen ja poistamalla asennusmedia."
+msgid "Restart the computer and remove the installation medium to start using Rasbora."
+msgstr "Aloita Rasborain käyttö käynnistämällä tietokone uudelleen ja poistamalla asennusmedia."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Asennus epäonnistui"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefishiä ei voitu asentaa. Lisätiedot ovat tiedostossa {path}."
+msgid "Rasbora could not be installed. The details are in {path}."
+msgstr "Rasboraiä ei voitu asentaa. Lisätiedot ovat tiedostossa {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Luodaanko uusi osiotaulu?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Kaikki levyn {disk} osiot poistetaan Cutefishin asennuksen yhteydessä."
+msgid "Every partition on {disk} will be deleted when Rasbora is installed."
+msgstr "Kaikki levyn {disk} osiot poistetaan Rasborain asennuksen yhteydessä."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -454,8 +454,8 @@ msgid "New Partition"
 msgstr "Uusi osio"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Asenna Cutefish tähän tietokoneeseen"
+msgid "Install Rasbora on this computer"
+msgstr "Asenna Rasbora tähän tietokoneeseen"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

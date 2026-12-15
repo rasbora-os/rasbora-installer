@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Install Cutefish
+Name=Install Rasbora
 Exec=cutefish-installer --autostart
 TryExec=cutefish-installer
 NoDisplay=true

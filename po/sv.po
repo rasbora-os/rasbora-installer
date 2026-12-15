@@ -114,8 +114,8 @@ msgstr "Partitionerna kan inte läsas."
 
 #: src/installerwindow.cpp data/cutefish-installer.desktop
 #: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Installera Cutefish"
+msgid "Install Rasbora"
+msgstr "Installera Rasbora"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -126,8 +126,8 @@ msgid "Back"
 msgstr "Tillbaka"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Prova Cutefish"
+msgid "Try Rasbora"
+msgstr "Prova Rasbora"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the
 #. disk.
@@ -172,21 +172,21 @@ msgstr ""
 "språket."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Välkommen till Cutefish"
+msgid "Welcome to Rasbora"
+msgstr "Välkommen till Rasbora"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
+msgid "Try Rasbora without changing your computer, or install it now."
 msgstr ""
-"Prova Cutefish utan att ändra något på datorn eller installera systemet nu."
+"Prova Rasbora utan att ändra något på datorn eller installera systemet nu."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Välj en disk"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish använder hela disken. Allt innehåll på den raderas."
+msgid "Rasbora uses the whole disk. Everything on it will be erased."
+msgstr "Rasbora använder hela disken. Allt innehåll på den raderas."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -315,8 +315,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Allt på {partitions} kommer att raderas. Detta kan inte ångras."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Installerar Cutefish"
+msgid "Installing Rasbora"
+msgstr "Installerar Rasbora"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -343,16 +343,16 @@ msgid "Finishing…"
 msgstr "Avslutar..."
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish är installerad"
+msgid "Rasbora Is Installed"
+msgstr "Rasbora är installerad"
 
 #: src/pages.cpp
 msgid ""
 "Restart the computer and remove the installation medium to start using "
-"Cutefish."
+"Rasbora."
 msgstr ""
 "Starta om datorn och ta bort installationsmediet för att börja använda "
-"Cutefish."
+"Rasbora."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -360,8 +360,8 @@ msgstr "Installationen misslyckades"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish kunde inte installeras. Detaljerna finns i {path}."
+msgid "Rasbora could not be installed. The details are in {path}."
+msgstr "Rasbora kunde inte installeras. Detaljerna finns i {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -473,9 +473,9 @@ msgstr "Skapa en ny partitionstabell?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
+msgid "Every partition on {disk} will be deleted when Rasbora is installed."
 msgstr ""
-"Varje partition på {disk} kommer att raderas när Cutefish installeras."
+"Varje partition på {disk} kommer att raderas när Rasbora installeras."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -486,8 +486,8 @@ msgid "New Partition"
 msgstr "Ny partition"
 
 #: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Installera Cutefish på den här datorn"
+msgid "Install Rasbora on this computer"
+msgstr "Installera Rasbora på den här datorn"
 
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"

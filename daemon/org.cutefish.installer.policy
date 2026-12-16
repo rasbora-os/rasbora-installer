@@ -4,7 +4,7 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>Rasbora</vendor>
-  <vendor_url>https://github.com/chengzhi23/cutefish-installer</vendor_url>
+  <vendor_url>https://github.com/rasbora-os/rasbora-installer</vendor_url>
 
   <action id="org.cutefish.installer.install">
     <description>Install the system</description>

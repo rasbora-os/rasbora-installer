@@ -54,6 +54,8 @@ public:
     static bool writeLanguage(const std::string& root, const std::string& locale);
 
 private:
+    friend class InstallJobAppsTest;
+
     bool install();
     bool releaseDisk();
     bool partition();

@@ -2,6 +2,7 @@ find_package(GTest REQUIRED)
 include(GoogleTest)
 
 add_executable(installer-tests
+    apps_install_test.cpp
     disks_test.cpp
     installer_test.cpp
     keepawake_test.cpp

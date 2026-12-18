@@ -29,6 +29,9 @@ inline constexpr double kWindowMargin = 32;
 inline constexpr double kButtonHeight = 36;
 // The icon above a page's title.
 inline constexpr double kIconSize = 64;
+// The logo that stands for it on the welcome and the progress pages.
+inline constexpr double kLogoWidth = 168;
+inline constexpr double kLogoHeight = 78;
 // The radius of the cards, and the gap a row's background keeps to them.
 inline constexpr double kCardRadius = 12;
 inline constexpr double kCardInset = 4;

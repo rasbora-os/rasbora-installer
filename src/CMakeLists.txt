@@ -14,6 +14,7 @@ add_library(installer-ui STATIC
     pages.h
     partitionpage.cpp
     partitionpage.h
+    progresspages.cpp
     timezones.cpp
     timezones.h
 )

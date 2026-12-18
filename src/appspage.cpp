@@ -10,6 +10,7 @@
 #include "ui/check_box.h"
 #include "ui/image.h"
 #include "ui/painter.h"
+#include "ui/scroll_view.h"
 #include "ui/theme.h"
 
 #include <algorithm>
@@ -26,6 +27,9 @@ static constexpr double kRowGap = 14;
 static constexpr double kAppIconSize = 36;
 static constexpr double kSizeWidth = 64;
 static constexpr double kStatusGap = 10;
+// More scroll, so the list stays clear of the buttons; half a row shows there
+// is more.
+static constexpr double kAppRowsShown = 5.5;
 // The mark on the icon of a program that runs in a terminal.
 static constexpr double kBadgeWidth = 18;
 static constexpr double kBadgeHeight = 13;
@@ -37,6 +41,8 @@ std::string appName(std::string_view id)
         return "Claude Desktop";
     if (id == "claude-code")
         return "Claude Code";
+    if (id == "chatgpt")
+        return "ChatGPT";
     if (id == "codex")
         return "Codex";
     if (id == "opencode")
@@ -50,6 +56,8 @@ static std::string appDetail(std::string_view id)
         return tr("Chat with Claude and code with it in a window.");
     if (id == "claude-code")
         return tr("Coding agent for the terminal. Quick Search finds its chats.");
+    if (id == "chatgpt")
+        return tr("Chat with ChatGPT and code with Codex in a window.");
     if (id == "codex")
         return tr("OpenAI's coding agent. Quick Search finds its chats.");
     if (id == "opencode")
@@ -230,6 +238,21 @@ private:
     bool m_pressed = false;
 };
 
+// The rows, one under the other, in the card's scroll view.
+class AppsPage::RowColumn : public View
+{
+public:
+    double heightForWidth(double) const override { return double(children().size()) * kRowHeight; }
+
+protected:
+    void layout() override
+    {
+        const double width = localRect().width;
+        for (size_t i = 0; i < children().size(); ++i)
+            children()[i]->setGeometry({0, double(i) * kRowHeight, width, kRowHeight});
+    }
+};
+
 AppsPage::AppsPage()
 {
     setThemeIcon("system-software-install");
@@ -237,8 +260,14 @@ AppsPage::AppsPage()
     setSubtitle(tr("Optional. They download from the internet while Rasbora installs."));
 
     m_card = content()->addChild<Card>();
+    m_card->setClipsChildren(true);
+    m_card->setChildClipRadius(kCardRadius);
+    m_scroll = m_card->addChild<ScrollView>();
+    m_scroll->setCornerRadius(kCardRadius);
+    m_scroll->setScrollDirections(false, true);
+    RowColumn* column = m_scroll->setContent<RowColumn>();
     for (const installer::App& app : installer::apps()) {
-        Row* row = m_card->addChild<Row>(app, m_card);
+        Row* row = column->addChild<Row>(app, m_card);
         row->onToggled = [this] { update(); };
         m_rows.push_back(row);
     }
@@ -308,16 +337,19 @@ double AppsPage::contentWidth() const
 
 double AppsPage::contentHeight() const
 {
-    return double(m_rows.size()) * kRowHeight + kStatusGap + m_status->sizeHint().height;
+    return cardHeight() + kStatusGap + m_status->sizeHint().height;
+}
+
+double AppsPage::cardHeight() const
+{
+    return std::min(double(m_rows.size()), kAppRowsShown) * kRowHeight;
 }
 
 void AppsPage::layoutContent()
 {
     const RectF bounds = content()->localRect();
-    const double cardHeight = double(m_rows.size()) * kRowHeight;
-    m_card->setGeometry({0, 0, bounds.width, cardHeight});
-    for (size_t i = 0; i < m_rows.size(); ++i)
-        m_rows[i]->setGeometry({0, double(i) * kRowHeight, bounds.width, kRowHeight});
+    m_card->setGeometry({0, 0, bounds.width, cardHeight()});
+    m_scroll->setGeometry(m_card->localRect());
     m_status->setColor(m_online ? Theme::current().text : Theme::current().disabledText);
-    m_status->setGeometry({0, cardHeight + kStatusGap, bounds.width, m_status->sizeHint().height});
+    m_status->setGeometry({0, cardHeight() + kStatusGap, bounds.width, m_status->sizeHint().height});
 }

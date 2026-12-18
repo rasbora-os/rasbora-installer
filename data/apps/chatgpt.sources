@@ -1,0 +1,7 @@
+# The ChatGPT package's own repository, at the path its postinst uses, so the
+# package keeps this file instead of adding a second one beside it.
+Types: deb
+URIs: https://persistent.oaistatic.com/codex-app-prod/linux/deb
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/chatgpt-archive-keyring.gpg

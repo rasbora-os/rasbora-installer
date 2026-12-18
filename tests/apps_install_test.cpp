@@ -27,6 +27,9 @@ protected:
         write("apps/claude-code.list", "deb claude-code");
         write("apps/onlyoffice.list", "deb onlyoffice");
         write("apps/claude-desktop", "#!/bin/sh\nexec claude\n");
+        write("apps/chatgpt.sources", "Types: deb");
+        write("apps/chatgpt-archive-keyring.gpg", "openai key");
+        write("apps/chatgpt", "#!/bin/sh\nexec chatgpt\n");
     }
 
     void TearDown() override { fs::remove_all(m_root); }
@@ -93,6 +96,16 @@ TEST_F(InstallJobAppsTest, putsTheLauncherOfOnlyTheAppChosen)
     struct stat status {};
     ASSERT_EQ(::stat((m_root / "target/usr/local/bin/claude-desktop").c_str(), &status), 0);
     EXPECT_NE(status.st_mode & S_IXUSR, 0u);
+}
+
+TEST_F(InstallJobAppsTest, givesChatGptTheRepositoryAndKeyItsPackageUses)
+{
+    InstallJob chosen = job({"chatgpt"});
+    ASSERT_TRUE(repositories(chosen));
+    ASSERT_TRUE(launchers(chosen));
+    EXPECT_EQ(read("etc/apt/sources.list.d/chatgpt.sources"), "Types: deb");
+    EXPECT_EQ(read("usr/share/keyrings/chatgpt-archive-keyring.gpg"), "openai key");
+    EXPECT_EQ(read("usr/local/bin/chatgpt"), "#!/bin/sh\nexec chatgpt\n");
 }
 
 TEST_F(InstallJobAppsTest, failsWhenTheInstallerLacksTheRepository)

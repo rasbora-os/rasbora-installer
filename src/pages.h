@@ -22,6 +22,7 @@ class BusyIndicator;
 class DropDownPopup;
 class ListView;
 class ProgressBar;
+class ScrollView;
 class SearchField;
 class TextField;
 }
@@ -212,10 +213,13 @@ protected:
 private:
     class AppIcon;
     class Row;
+    class RowColumn;
 
     void update();
+    double cardHeight() const;
 
     Card* m_card;
+    cutefish::ui::ScrollView* m_scroll;
     std::vector<Row*> m_rows;
     cutefish::ui::Label* m_status;
     bool m_online = true;

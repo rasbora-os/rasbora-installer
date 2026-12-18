@@ -478,6 +478,10 @@ msgid "Chat with Claude and code with it in a window."
 msgstr "Trò chuyện và lập trình cùng Claude trong một cửa sổ."
 
 #: src/appspage.cpp
+msgid "Chat with ChatGPT and code with Codex in a window."
+msgstr "Trò chuyện với ChatGPT và lập trình cùng Codex trong một cửa sổ."
+
+#: src/appspage.cpp
 msgid "Coding agent for the terminal. Quick Search finds its chats."
 msgstr "Agent lập trình chạy trong terminal. Quick Search tìm được các cuộc trò chuyện của nó."
 

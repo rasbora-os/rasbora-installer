@@ -510,6 +510,10 @@ msgid "Chat with Claude and code with it in a window."
 msgstr ""
 
 #: src/appspage.cpp
+msgid "Chat with ChatGPT and code with Codex in a window."
+msgstr ""
+
+#: src/appspage.cpp
 msgid "Coding agent for the terminal. Quick Search finds its chats."
 msgstr ""
 

@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# Chromium only keeps secrets in the system keyring on desktops it knows by
+# name, and Rasbora is not one, so ChatGPT would sign in again every launch.
+exec /usr/bin/chatgpt --password-store=gnome-libsecret "$@"

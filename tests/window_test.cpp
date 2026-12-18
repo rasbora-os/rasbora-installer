@@ -75,6 +75,15 @@ TEST(InstallerWindow, languages)
               (std::vector<std::string> {"claude-code", "opencode-desktop", "opencode"}));
     window.appsPage()->setSelected("opencode", false);
     EXPECT_EQ(window.appsPage()->selectedApps(), (std::vector<std::string> {"claude-code"}));
+    // So do the Claude and ChatGPT apps with theirs.
+    window.appsPage()->setSelected("claude-code", false);
+    window.appsPage()->setSelected("claude-desktop", true);
+    window.appsPage()->setSelected("chatgpt", true);
+    EXPECT_EQ(window.appsPage()->selectedApps(),
+              (std::vector<std::string> {"claude-desktop", "claude-code", "chatgpt", "codex"}));
+    window.appsPage()->setSelected("claude-code", false);
+    window.appsPage()->setSelected("codex", false);
+    EXPECT_TRUE(window.appsPage()->selectedApps().empty());
     // Without a network nothing can be downloaded, so nothing stays ticked.
     window.appsPage()->setOnline(false);
     EXPECT_TRUE(window.appsPage()->selectedApps().empty());

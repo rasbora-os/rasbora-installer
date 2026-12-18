@@ -33,6 +33,9 @@ struct App
     std::string_view key;
     // A file of apps/ put in /usr/local/bin under the app's id.
     std::string_view launcher;
+    // The id of an app whose packages this one's depend on, which the page
+    // chooses with it. Empty when there is none.
+    std::string_view needs;
 };
 
 // In the order the page lists them.

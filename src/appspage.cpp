@@ -272,7 +272,10 @@ AppsPage::AppsPage()
     RowColumn* column = m_scroll->setContent<RowColumn>();
     for (const installer::App& app : installer::apps()) {
         Row* row = column->addChild<Row>(app, m_card);
-        row->onToggled = [this] { update(); };
+        row->onToggled = [this, row] {
+            keepNeeds(*row);
+            update();
+        };
         m_rows.push_back(row);
     }
     m_rows.back()->setSeparatorVisible(false);
@@ -294,10 +297,32 @@ std::vector<std::string> AppsPage::selectedApps() const
 void AppsPage::setSelected(const std::string& id, bool selected)
 {
     for (Row* row : m_rows) {
-        if (row->app().id == id && row->isEnabled())
+        if (row->app().id == id && row->isEnabled()) {
             row->setChecked(selected);
+            keepNeeds(*row);
+        }
     }
     update();
+}
+
+void AppsPage::keepNeeds(const Row& changed)
+{
+    for (Row* row : m_rows) {
+        const std::string_view needs = row->app().needs;
+        if (needs.empty())
+            continue;
+        Row* needed = nullptr;
+        for (Row* other : m_rows) {
+            if (other->app().id == needs)
+                needed = other;
+        }
+        if (!needed)
+            continue;
+        if (&changed == row && row->isChecked())
+            needed->setChecked(true);
+        else if (&changed == needed && !needed->isChecked())
+            row->setChecked(false);
+    }
 }
 
 void AppsPage::setOnline(bool online)

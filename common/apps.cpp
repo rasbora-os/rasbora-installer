@@ -19,7 +19,7 @@ static constexpr std::array<App, 7> kApps {{
         {"chatgpt", "chatgpt", 539'000'000, "chatgpt.png", false, "chatgpt.sources", "chatgpt-archive-keyring.gpg",
          "chatgpt"},
         {"codex", "codex", 126'000'000, "codex.png", true, {}, {}, {}},
-        {"opencode-desktop", "opencode-desktop", 158'000'000, "opencode.png", false, {}, {}, {}},
+        {"opencode-desktop", "opencode-desktop", 158'000'000, "opencode.png", false, {}, {}, {}, "opencode"},
         {"opencode", "opencode", 128'000'000, "opencode.png", true, {}, {}, {}},
         {"onlyoffice", "onlyoffice-desktopeditors fonts-crosextra-caladea", 279'000'000, "onlyoffice.png", false,
          "onlyoffice.list", "onlyoffice.asc", {}},

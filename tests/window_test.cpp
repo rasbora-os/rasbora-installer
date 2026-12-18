@@ -68,6 +68,13 @@ TEST(InstallerWindow, languages)
     window.appsPage()->setSelected("opencode", true);
     window.appsPage()->setSelected("claude-code", true);
     EXPECT_EQ(window.appsPage()->selectedApps(), (std::vector<std::string> {"claude-code", "opencode"}));
+    // OpenCode Desktop comes with the agent, and goes when the agent does.
+    window.appsPage()->setSelected("opencode", false);
+    window.appsPage()->setSelected("opencode-desktop", true);
+    EXPECT_EQ(window.appsPage()->selectedApps(),
+              (std::vector<std::string> {"claude-code", "opencode-desktop", "opencode"}));
+    window.appsPage()->setSelected("opencode", false);
+    EXPECT_EQ(window.appsPage()->selectedApps(), (std::vector<std::string> {"claude-code"}));
     // Without a network nothing can be downloaded, so nothing stays ticked.
     window.appsPage()->setOnline(false);
     EXPECT_TRUE(window.appsPage()->selectedApps().empty());

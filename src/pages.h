@@ -216,6 +216,9 @@ private:
     class RowColumn;
 
     void update();
+    // Chooses the app a chosen one needs, and drops the ones that need an
+    // app no longer chosen.
+    void keepNeeds(const Row& changed);
     double cardHeight() const;
 
     Card* m_card;

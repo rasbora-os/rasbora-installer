@@ -45,6 +45,8 @@ std::string appName(std::string_view id)
         return "ChatGPT";
     if (id == "codex")
         return "Codex";
+    if (id == "opencode-desktop")
+        return "OpenCode Desktop";
     if (id == "opencode")
         return "OpenCode";
     return "ONLYOFFICE Desktop Editors";
@@ -60,6 +62,8 @@ static std::string appDetail(std::string_view id)
         return tr("Chat with ChatGPT and code with Codex in a window.");
     if (id == "codex")
         return tr("OpenAI's coding agent. Quick Search finds its chats.");
+    if (id == "opencode-desktop")
+        return tr("Code with the open-source agent in a window.");
     if (id == "opencode")
         return tr("Open-source coding agent. Quick Search finds its chats.");
     return tr("Edit Word, Excel and PowerPoint files for office work.");

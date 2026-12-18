@@ -490,6 +490,10 @@ msgid "OpenAI's coding agent. Quick Search finds its chats."
 msgstr "Agent lập trình của OpenAI. Quick Search tìm được các cuộc trò chuyện của nó."
 
 #: src/appspage.cpp
+msgid "Code with the open-source agent in a window."
+msgstr "Lập trình cùng agent mã nguồn mở trong một cửa sổ."
+
+#: src/appspage.cpp
 msgid "Open-source coding agent. Quick Search finds its chats."
 msgstr "Agent lập trình mã nguồn mở. Quick Search tìm được các cuộc trò chuyện của nó."
 

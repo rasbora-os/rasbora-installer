@@ -150,6 +150,9 @@ TEST(Installer, apps)
     EXPECT_EQ(packagesOf({"onlyoffice", "codex"}),
               (std::vector<std::string> {"codex", "onlyoffice-desktopeditors", "fonts-crosextra-caladea"}));
     EXPECT_TRUE(packagesOf({"firefox"}).empty());
+    // The app and the terminal agent install side by side.
+    EXPECT_EQ(packagesOf({"opencode", "opencode-desktop"}),
+              (std::vector<std::string> {"opencode-desktop", "opencode"}));
 
     // The repository of an app comes with its key, and a launcher is only
     // for the app it starts.

@@ -491,6 +491,10 @@ msgid "OpenAI's coding agent. Quick Search finds its chats."
 msgstr ""
 
 #: src/appspage.cpp
+msgid "Code with the open-source agent in a window."
+msgstr ""
+
+#: src/appspage.cpp
 msgid "Open-source coding agent. Quick Search finds its chats."
 msgstr ""
 

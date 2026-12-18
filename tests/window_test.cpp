@@ -62,6 +62,21 @@ TEST(InstallerWindow, languages)
     window.accountPage()->fill(before);
     EXPECT_TRUE(before.picture.empty() || installer::isValidPictureName(before.picture));
 
+    window.showStep(InstallerWindow::Step::Apps);
+    window.appsPage()->setOnline(true);
+    EXPECT_TRUE(window.appsPage()->selectedApps().empty());
+    window.appsPage()->setSelected("opencode", true);
+    window.appsPage()->setSelected("claude-code", true);
+    EXPECT_EQ(window.appsPage()->selectedApps(), (std::vector<std::string> {"claude-code", "opencode"}));
+    // Without a network nothing can be downloaded, so nothing stays ticked.
+    window.appsPage()->setOnline(false);
+    EXPECT_TRUE(window.appsPage()->selectedApps().empty());
+    window.appsPage()->setSelected("codex", true);
+    EXPECT_TRUE(window.appsPage()->selectedApps().empty());
+    window.appsPage()->setOnline(true);
+    window.appsPage()->setSelected("codex", true);
+    window.showStep(InstallerWindow::Step::Account);
+
     const LanguagePage* language = window.languagePage();
     const DiskPage* disk = window.diskPage();
     const std::string zone = window.timeZonePage()->selectedZone() ? window.timeZonePage()->selectedZone()->id : "";
@@ -80,6 +95,7 @@ TEST(InstallerWindow, languages)
     EXPECT_EQ(options.picture, before.picture);
     EXPECT_TRUE(window.accountPage()->isComplete());
     EXPECT_EQ(window.timeZonePage()->selectedZone() ? window.timeZonePage()->selectedZone()->id : "", zone);
+    EXPECT_EQ(window.appsPage()->selectedApps(), (std::vector<std::string> {"codex"}));
     app.setLanguageEnvironment({{"LANGUAGE", ""}});
 
     // Summary text too long for its line wraps instead of being cut.

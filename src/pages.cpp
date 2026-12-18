@@ -849,7 +849,9 @@ SummaryPage::SummaryPage()
     m_account = m_card->addChild<SummaryItem>();
     m_zone = m_card->addChild<SummaryItem>();
     m_zone->setPicture(std::make_unique<ThemeIcon>("preferences-system-time", SummaryItem::kPictureSize));
-    m_zone->setSeparatorVisible(false);
+    m_apps = m_card->addChild<SummaryItem>();
+    m_apps->setPicture(std::make_unique<ThemeIcon>("system-software-install", SummaryItem::kPictureSize));
+    m_apps->setVisible(false);
     m_warning = content()->addChild<Callout>();
 }
 
@@ -868,6 +870,18 @@ void SummaryPage::setSummary(const installer::Options& options, const DiskInfo& 
     m_account->setText(options.fullName, options.userName + " · " + options.hostName);
     m_zone->setText(zone.country.empty() || zone.country == zone.city ? zone.city : zone.city + ", " + zone.country,
                     zone.offset);
+    std::vector<std::string> names;
+    uint64_t download = 0;
+    for (const std::string& id : options.apps) {
+        names.push_back(appName(id));
+        if (const installer::App* app = installer::findApp(id))
+            download += app->downloadSize;
+    }
+    m_apps->setVisible(!names.empty());
+    m_apps->setText(strings::join(names, ", "),
+                    format(tr("About {size} to download"), {{"size", formatSize(download)}}));
+    m_zone->setSeparatorVisible(!names.empty());
+    m_apps->setSeparatorVisible(false);
 
     m_erases = !plan || plan->hasNewTable() || !plan->erasedPartitions().empty();
     std::string warning = tr("No existing partition is erased.");
@@ -886,8 +900,10 @@ void SummaryPage::setSummary(const installer::Options& options, const DiskInfo& 
 double SummaryPage::contentHeight() const
 {
     double height = kSummaryGap + m_warning->heightForWidth(kContentWidth);
-    for (const SummaryItem* item : {m_disk, m_account, m_zone})
-        height += item->heightForWidth(kContentWidth);
+    for (const SummaryItem* item : {m_disk, m_account, m_zone, m_apps}) {
+        if (item->isVisible())
+            height += item->heightForWidth(kContentWidth);
+    }
     return height;
 }
 
@@ -895,7 +911,9 @@ void SummaryPage::layoutContent()
 {
     const RectF bounds = content()->localRect();
     double cardHeight = 0;
-    for (SummaryItem* item : {m_disk, m_account, m_zone}) {
+    for (SummaryItem* item : {m_disk, m_account, m_zone, m_apps}) {
+        if (!item->isVisible())
+            continue;
         const double itemHeight = item->heightForWidth(bounds.width);
         item->setGeometry({0, cardHeight, bounds.width, itemHeight});
         cardHeight += itemHeight;

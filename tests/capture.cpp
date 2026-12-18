@@ -174,6 +174,20 @@ int main(int argc, char** argv)
     save("4-timezone-none");
     window.timeZonePage()->setQuery({});
 
+    window.showStep(InstallerWindow::Step::Apps);
+    window.appsPage()->setOnline(true);
+    save("4-apps");
+    for (const installer::App& app : installer::apps()) {
+        if (app.id == "codex" || app.id == "onlyoffice")
+            window.appsPage()->setSelected(std::string(app.id), true);
+    }
+    save("4-apps-picked");
+    window.appsPage()->setOnline(false);
+    save("4-apps-offline");
+    window.appsPage()->setOnline(true);
+    window.appsPage()->setSelected("codex", true);
+    window.appsPage()->setSelected("onlyoffice", true);
+
     installer::Options options {"/dev/nvme0n1", "Reion Wong", "reion", "secret", "reion-pc", "Asia/Singapore"};
     installer::Options typed;
     window.accountPage()->fill(typed);
@@ -182,6 +196,10 @@ int main(int argc, char** argv)
     window.summaryPage()->setSummary(options, *window.diskPage()->selectedDisk(), singapore, nullptr);
     window.showStep(InstallerWindow::Step::Summary);
     save("5-summary");
+    options.apps = window.appsPage()->selectedApps();
+    window.summaryPage()->setSummary(options, *window.diskPage()->selectedDisk(), singapore, nullptr);
+    save("5-summary-apps");
+    options.apps.clear();
 
     // A disk shared with Windows: its EFI system partition kept, the free
     // space for the system and swap.

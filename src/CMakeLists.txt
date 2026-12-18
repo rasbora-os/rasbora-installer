@@ -2,6 +2,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(InstallerIcu REQUIRED IMPORTED_TARGET icu-uc icu-i18n)
 
 add_library(installer-ui STATIC
+    appspage.cpp
     backend.cpp
     backend.h
     components.cpp

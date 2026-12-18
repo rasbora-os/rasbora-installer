@@ -15,6 +15,8 @@ add_subdirectory(daemon)
 add_subdirectory(src)
 
 install(FILES data/logo.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/cutefish-installer)
+install(DIRECTORY data/apps DESTINATION ${CMAKE_INSTALL_DATADIR}/cutefish-installer
+        FILE_PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ)
 
 cutefish_add_translations(cutefish-installer SOURCES src common
                           DESKTOP_FILES data/cutefish-installer.desktop data/cutefish-installer-autostart.desktop)

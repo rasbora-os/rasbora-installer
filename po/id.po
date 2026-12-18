@@ -464,3 +464,47 @@ msgstr "Instal Rasbora di komputer ini"
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Installer;Install;Setup;Disk;Penginstal;Instal;Pasang;"
+
+#: src/appspage.cpp
+msgid "Choose Your Apps"
+msgstr ""
+
+#: src/appspage.cpp
+msgid "Optional. They download from the internet while Rasbora installs."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "Chat with Claude and code with it in a window."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "Coding agent for the terminal. Quick Search finds its chats."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "OpenAI's coding agent. Quick Search finds its chats."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "Open-source coding agent. Quick Search finds its chats."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "Edit Word, Excel and PowerPoint files for office work."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "There is no network connection. Connect to a network to choose apps."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "Nothing selected: nothing to download."
+msgstr ""
+
+#: src/appspage.cpp
+msgid "The apps selected download about {size}."
+msgstr ""
+
+#: src/pages.cpp
+msgid "About {size} to download"
+msgstr ""

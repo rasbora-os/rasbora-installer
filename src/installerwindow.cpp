@@ -134,6 +134,7 @@ void InstallerWindow::buildPages()
     m_partition->setWindow(&m_window);
     m_account = pages->addChild<AccountPage>();
     m_timeZone = pages->addChild<TimeZonePage>();
+    m_apps = pages->addChild<AppsPage>();
     m_summary = pages->addChild<SummaryPage>();
     m_progress = pages->addChild<ProgressPage>();
     m_result = pages->addChild<ResultPage>();
@@ -156,9 +157,10 @@ void InstallerWindow::retranslate()
     const PartitionPage* partition = m_partition;
     const AccountPage* account = m_account;
     const TimeZonePage* timeZone = m_timeZone;
+    const AppsPage* apps = m_apps;
     const ProgressPage* progress = m_progress;
-    for (View* page : std::initializer_list<View*> {m_welcome, m_disk, m_partition, m_account, m_timeZone, m_summary,
-                                                    m_progress, m_result})
+    for (View* page : std::initializer_list<View*> {m_welcome, m_disk, m_partition, m_account, m_timeZone, m_apps,
+                                                    m_summary, m_progress, m_result})
         previous.push_back(m_root->pages->takeChild(page));
     buildPages();
 
@@ -168,6 +170,7 @@ void InstallerWindow::retranslate()
     m_partition->takeStateFrom(*partition);
     m_account->takeStateFrom(*account);
     m_timeZone->takeStateFrom(*timeZone);
+    m_apps->takeStateFrom(*apps);
     if (int(m_step) >= int(Step::Summary) && m_disk->selectedDisk() && m_timeZone->selectedZone())
         fillSummary();
     m_progress->takeStateFrom(*progress);
@@ -214,6 +217,8 @@ Page* InstallerWindow::page(Step step) const
         return m_account;
     case Step::TimeZone:
         return m_timeZone;
+    case Step::Apps:
+        return m_apps;
     case Step::Summary:
         return m_summary;
     case Step::Progress:
@@ -278,6 +283,9 @@ void InstallerWindow::go(Step step)
         loadLayout();
     if (step == Step::TimeZone)
         m_timeZone->scrollToSelection();
+    // The network may have come up, or gone, since the page was last shown.
+    if (step == Step::Apps)
+        m_apps->setOnline(networkIsUp());
 }
 
 void InstallerWindow::updateButtons()
@@ -317,6 +325,8 @@ void InstallerWindow::updateButtons()
         break;
     case Step::TimeZone:
         primary->setEnabled(m_timeZone->selectedZone());
+        break;
+    case Step::Apps:
         break;
     case Step::Summary:
         primary->setText(m_manual ? tr("Install") : tr("Erase Disk and Install"));
@@ -359,6 +369,9 @@ void InstallerWindow::primaryClicked()
         go(Step::TimeZone);
         break;
     case Step::TimeZone:
+        go(Step::Apps);
+        break;
+    case Step::Apps:
         fillSummary();
         go(Step::Summary);
         break;
@@ -398,8 +411,11 @@ void InstallerWindow::backClicked()
     case Step::TimeZone:
         go(Step::Account);
         break;
-    case Step::Summary:
+    case Step::Apps:
         go(Step::TimeZone);
+        break;
+    case Step::Summary:
+        go(Step::Apps);
         break;
     }
 }
@@ -441,6 +457,7 @@ void InstallerWindow::fillSummary()
 {
     installer::Options options;
     m_account->fill(options);
+    options.apps = m_apps->selectedApps();
     m_summary->setSummary(options, *m_disk->selectedDisk(), *m_timeZone->selectedZone(),
                           m_manual ? &m_partition->plan() : nullptr);
 }
@@ -469,6 +486,7 @@ void InstallerWindow::install()
         options.partitioning = m_partition->plan().toMap();
     m_account->fill(options);
     options.timeZone = m_timeZone->selectedZone()->id;
+    options.apps = m_apps->selectedApps();
     options.language = m_language->selectedLanguage().locale;
 
     m_progress->setProgress(installer::kStagePrepare, 0);

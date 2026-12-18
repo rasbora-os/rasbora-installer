@@ -8,6 +8,7 @@
 #include "languages.h"
 #include "timezones.h"
 
+#include "common/apps.h"
 #include "common/installer.h"
 #include "common/partitioning.h"
 
@@ -188,6 +189,44 @@ private:
     int m_selected = -1;
 };
 
+// The apps that can be downloaded while installing, none ticked at first; the
+// ones ticked are installed from the internet, so with no network none can be.
+class AppsPage : public Page
+{
+public:
+    AppsPage();
+
+    // The ids of the apps ticked, in the catalog's order.
+    std::vector<std::string> selectedApps() const;
+    void setSelected(const std::string& id, bool selected);
+    // Offline, the apps cannot be chosen and none stays ticked.
+    void setOnline(bool online);
+    void takeStateFrom(const AppsPage& other);
+
+    double contentWidth() const override;
+    double contentHeight() const override;
+
+protected:
+    void layoutContent() override;
+
+private:
+    class AppIcon;
+    class Row;
+
+    void update();
+
+    Card* m_card;
+    std::vector<Row*> m_rows;
+    cutefish::ui::Label* m_status;
+    bool m_online = true;
+};
+
+// The name an app goes by on the pages.
+std::string appName(std::string_view id);
+
+// Some network interface other than the loopback is up.
+bool networkIsUp();
+
 // What is about to happen, before it does.
 class SummaryPage : public Page
 {
@@ -210,6 +249,7 @@ private:
     SummaryItem* m_disk;
     SummaryItem* m_account;
     SummaryItem* m_zone;
+    SummaryItem* m_apps;
     Callout* m_warning;
     bool m_erases = true;
 };

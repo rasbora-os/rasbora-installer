@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# Chromium only keeps secrets in the system keyring on desktops it knows by
+# name, and Rasbora is not one, so Claude would sign in again every launch.
+exec /usr/bin/claude-desktop --password-store=gnome-libsecret "$@"

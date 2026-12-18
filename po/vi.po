@@ -464,3 +464,47 @@ msgstr "Cài đặt Rasbora trên máy tính này"
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Trình cài đặt;Cài đặt;Thiết lập;Ổ đĩa;Installer;Install;Setup;Disk;"
+
+#: src/appspage.cpp
+msgid "Choose Your Apps"
+msgstr "Chọn ứng dụng của bạn"
+
+#: src/appspage.cpp
+msgid "Optional. They download from the internet while Rasbora installs."
+msgstr "Không bắt buộc. Ứng dụng được tải từ internet trong lúc cài Rasbora."
+
+#: src/appspage.cpp
+msgid "Chat with Claude and code with it in a window."
+msgstr "Trò chuyện và lập trình cùng Claude trong một cửa sổ."
+
+#: src/appspage.cpp
+msgid "Coding agent for the terminal. Quick Search finds its chats."
+msgstr "Agent lập trình chạy trong terminal. Quick Search tìm được các cuộc trò chuyện của nó."
+
+#: src/appspage.cpp
+msgid "OpenAI's coding agent. Quick Search finds its chats."
+msgstr "Agent lập trình của OpenAI. Quick Search tìm được các cuộc trò chuyện của nó."
+
+#: src/appspage.cpp
+msgid "Open-source coding agent. Quick Search finds its chats."
+msgstr "Agent lập trình mã nguồn mở. Quick Search tìm được các cuộc trò chuyện của nó."
+
+#: src/appspage.cpp
+msgid "Edit Word, Excel and PowerPoint files for office work."
+msgstr "Soạn và sửa tệp Word, Excel, PowerPoint cho công việc văn phòng."
+
+#: src/appspage.cpp
+msgid "There is no network connection. Connect to a network to choose apps."
+msgstr "Chưa có kết nối mạng. Hãy kết nối mạng để chọn ứng dụng."
+
+#: src/appspage.cpp
+msgid "Nothing selected: nothing to download."
+msgstr "Chưa chọn gì nên không tải gì."
+
+#: src/appspage.cpp
+msgid "The apps selected download about {size}."
+msgstr "Các ứng dụng đã chọn tải khoảng {size}."
+
+#: src/pages.cpp
+msgid "About {size} to download"
+msgstr "Khoảng {size} sẽ được tải"

@@ -1,0 +1,1 @@
+deb [signed-by=/usr/share/keyrings/anthropic.asc] https://downloads.claude.ai/claude-code/apt/stable stable main

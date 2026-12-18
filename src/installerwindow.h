@@ -22,6 +22,7 @@ class DiskPage;
 class PartitionPage;
 class AccountPage;
 class TimeZonePage;
+class AppsPage;
 class SummaryPage;
 class ProgressPage;
 class ResultPage;
@@ -38,6 +39,7 @@ public:
         Partition,
         Account,
         TimeZone,
+        Apps,
         Summary,
         Progress,
         Result,
@@ -58,6 +60,7 @@ public:
     PartitionPage* partitionPage() const { return m_partition; }
     AccountPage* accountPage() const { return m_account; }
     TimeZonePage* timeZonePage() const { return m_timeZone; }
+    AppsPage* appsPage() const { return m_apps; }
     SummaryPage* summaryPage() const { return m_summary; }
     ProgressPage* progressPage() const { return m_progress; }
     ResultPage* resultPage() const { return m_result; }
@@ -93,6 +96,7 @@ private:
     PartitionPage* m_partition = nullptr;
     AccountPage* m_account = nullptr;
     TimeZonePage* m_timeZone = nullptr;
+    AppsPage* m_apps = nullptr;
     SummaryPage* m_summary = nullptr;
     ProgressPage* m_progress = nullptr;
     ResultPage* m_result = nullptr;

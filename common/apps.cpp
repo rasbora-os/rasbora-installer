@@ -13,9 +13,9 @@ namespace strings = cutefish::base::strings;
 namespace installer {
 
 static constexpr std::array<App, 5> kApps {{
-        {"claude-desktop", "claude-desktop", 195'000'000, "claude-desktop.png", false, "claude-desktop.list",
+        {"claude-desktop", "claude-desktop", 195'000'000, "claude.png", false, "claude-desktop.list",
          "anthropic.asc", "claude-desktop"},
-        {"claude-code", "claude-code", 149'000'000, "claude-code.png", true, "claude-code.list", "anthropic.asc", {}},
+        {"claude-code", "claude-code", 149'000'000, "claude.png", true, "claude-code.list", "anthropic.asc", {}},
         {"codex", "codex", 126'000'000, "codex.png", true, {}, {}, {}},
         {"opencode", "opencode", 128'000'000, "opencode.png", true, {}, {}, {}},
         {"onlyoffice", "onlyoffice-desktopeditors fonts-crosextra-caladea", 279'000'000, "onlyoffice.png", false,

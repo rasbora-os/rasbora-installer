@@ -1,4 +1,6 @@
 add_library(installer-common STATIC
+    apps.cpp
+    apps.h
     installer.cpp
     installer.h
     partitioning.cpp

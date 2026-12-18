@@ -13,6 +13,7 @@ add_library(installer-service STATIC
     plan.h
 )
 target_include_directories(installer-service PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(installer-service PUBLIC INSTALLER_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/cutefish-installer")
 target_link_libraries(installer-service PUBLIC installer-common)
 
 add_executable(cutefish-installer-service main.cpp)

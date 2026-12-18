@@ -9,6 +9,7 @@
 
 #include "base/file.h"
 #include "base/strings.h"
+#include "common/apps.h"
 
 #include <algorithm>
 #include <cerrno>
@@ -130,12 +131,12 @@ bool InstallJob::install()
     if (!installBootloader())
         return false;
 
-    const std::vector<std::string> extra = plan::packageList(file::read(m_paths.extraPackages).value_or(""));
-    if (!extra.empty()) {
+    const std::vector<std::string> packages = installer::packagesOf(m_options.apps);
+    if (!packages.empty()) {
         progress(installer::kStageApps, kBootable);
-        // The system works without them, and installs them itself later.
-        if (!installExtraPackages(extra))
-            log("Left out " + strings::join(extra, " ") + ": " + m_error + '\n');
+        // The system works without them; they can be installed from it.
+        if (!addAppRepositories() || !installApps(packages) || !addAppLaunchers())
+            log("Left out " + strings::join(m_options.apps, " ") + ": " + m_error + '\n');
         m_error.clear();
     }
 
@@ -507,8 +508,50 @@ bool InstallJob::installPackagesFromMedium(const std::vector<std::string>& packa
     return installed;
 }
 
+bool InstallJob::isChosen(const installer::App& app) const
+{
+    return std::find(m_options.apps.begin(), m_options.apps.end(), app.id) != m_options.apps.end();
+}
+
+// Only the apps chosen leave a repository behind, so that the system's
+// updates take only what was asked for.
+bool InstallJob::addAppRepositories()
+{
+    std::error_code error;
+    for (const installer::App& app : installer::apps()) {
+        if (!isChosen(app) || app.source.empty())
+            continue;
+        const std::optional<std::string> list = file::read(m_paths.apps + "/" + std::string(app.source));
+        const std::optional<std::string> key = file::read(m_paths.apps + "/" + std::string(app.key));
+        if (!list || !key)
+            return fail("The repository of " + std::string(app.id) + " is missing from the installer.");
+        fs::create_directories(inTarget("/usr/share/keyrings"), error);
+        fs::create_directories(inTarget("/etc/apt/sources.list.d"), error);
+        if (!writeFile(inTarget("/usr/share/keyrings/" + std::string(app.key)), *key)
+            || !writeFile(inTarget("/etc/apt/sources.list.d/" + std::string(app.source)), *list))
+            return false;
+    }
+    return true;
+}
+
+bool InstallJob::addAppLaunchers()
+{
+    std::error_code error;
+    for (const installer::App& app : installer::apps()) {
+        if (!isChosen(app) || app.launcher.empty())
+            continue;
+        const std::optional<std::string> launcher = file::read(m_paths.apps + "/" + std::string(app.launcher));
+        if (!launcher)
+            return fail("The launcher of " + std::string(app.id) + " is missing from the installer.");
+        fs::create_directories(inTarget("/usr/local/bin"), error);
+        if (!writeFile(inTarget("/usr/local/bin/" + std::string(app.id)), *launcher, 0755))
+            return false;
+    }
+    return true;
+}
+
 // Downloads them with the live system's name servers.
-bool InstallJob::installExtraPackages(const std::vector<std::string>& packages)
+bool InstallJob::installApps(const std::vector<std::string>& packages)
 {
     const std::string resolvConf = inTarget("/etc/resolv.conf");
     std::error_code error;

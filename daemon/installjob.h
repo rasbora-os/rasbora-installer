@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/apps.h"
 #include "common/installer.h"
 #include "common/partitioning.h"
 
@@ -14,7 +15,7 @@
 
 // Puts the live system on a disk: partitions it as planned, formats and mounts
 // the partitions, copies the live image, sets up the user and the machine,
-// swaps the live packages for a boot loader, downloads the extra packages and
+// swaps the live packages for a boot loader, downloads the apps chosen and
 // unmounts everything again.
 // Runs commands one after the other and blocks, so it belongs on a thread of
 // its own.
@@ -28,9 +29,9 @@ public:
         std::string medium = "/run/live/medium";
         std::string target = "/run/cutefish-installer/target";
         std::string log = "/var/log/cutefish-installer.log";
-        // The packages to download from the system's repositories into the
-        // installed system, one to a line; without network they are left out.
-        std::string extraPackages = "/etc/cutefish-installer/extra-packages";
+        // The repositories, keys and launchers of the apps that are not in
+        // the system's archive; see apps.h.
+        std::string apps = INSTALLER_DATA_DIR "/apps";
         // Off, the firmware's boot entries stay as they are; only the
         // removable media path boots the disk.
         bool nvram = true;
@@ -63,7 +64,12 @@ private:
     bool removeLivePackages();
     bool installBootloader();
     bool installPackagesFromMedium(const std::vector<std::string>& packages);
-    bool installExtraPackages(const std::vector<std::string>& packages);
+    bool installApps(const std::vector<std::string>& packages);
+    // Lets APT find the packages of the apps chosen.
+    bool addAppRepositories();
+    // The launchers of the apps chosen, once they are installed.
+    bool addAppLaunchers();
+    bool isChosen(const installer::App& app) const;
     void copyLog();
     void unmountAll();
 

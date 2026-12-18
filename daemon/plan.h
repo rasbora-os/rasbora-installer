@@ -84,10 +84,6 @@ std::string quietGrubLinuxWrapper();
 // A percentage line of unsquashfs -percentage, as a fraction.
 std::optional<double> unsquashfsProgress(std::string_view line);
 
-// The packages a list file names, one to a line; blank lines and lines
-// starting with '#' are skipped.
-std::vector<std::string> packageList(std::string_view listFile);
-
 // A line of apt-get -o APT::Status-Fd=1 install as the fraction done:
 // downloading is the first half and unpacking and setting up the second.
 std::optional<double> aptProgress(std::string_view line);

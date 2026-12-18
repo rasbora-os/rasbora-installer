@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace installer {
 
@@ -41,6 +42,8 @@ struct Options
     std::string picture;
     // A PartitionPlan's toMap(), empty to erase the disk.
     cutefish::base::dbus::VariantMap partitioning;
+    // The ids of the apps to download, as apps.h has them; none by default.
+    std::vector<std::string> apps;
 };
 
 cutefish::base::dbus::VariantMap toMap(const Options& options);

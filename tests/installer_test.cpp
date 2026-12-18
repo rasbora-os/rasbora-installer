@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include "common/apps.h"
 #include "common/installer.h"
 
 #include <filesystem>
@@ -121,4 +122,40 @@ TEST(Installer, locales)
     EXPECT_FALSE(isValidLocale("de_DE.UTF-8 UTF-8", supported));
     EXPECT_TRUE(isValidLocale("ja_JP.UTF-8"));
     std::filesystem::remove_all(directory);
+}
+
+TEST(Installer, appsOption)
+{
+    Options options {"/dev/sda", "Reion Wong", "reion", "secret", "reion-pc", "Asia/Singapore"};
+    EXPECT_FALSE(toMap(options).contains("apps"));
+    EXPECT_TRUE(optionsFromMap(toMap(options))->apps.empty());
+
+    options.apps = {"codex", "onlyoffice"};
+    cutefish::base::dbus::VariantMap map = toMap(options);
+    EXPECT_EQ(optionsFromMap(map)->apps, options.apps);
+    map["apps"] = cutefish::base::dbus::Variant(true);
+    EXPECT_FALSE(optionsFromMap(map));
+}
+
+TEST(Installer, apps)
+{
+    EXPECT_TRUE(areValidApps({}));
+    EXPECT_TRUE(areValidApps({"codex", "claude-code"}));
+    EXPECT_FALSE(areValidApps({"codex", "codex"}));
+    EXPECT_FALSE(areValidApps({"firefox"}));
+    EXPECT_FALSE(areValidApps({"codex", "../codex"}));
+
+    EXPECT_TRUE(packagesOf({}).empty());
+    // In the order of the page, whatever order they were chosen in.
+    EXPECT_EQ(packagesOf({"onlyoffice", "codex"}),
+              (std::vector<std::string> {"codex", "onlyoffice-desktopeditors", "fonts-crosextra-caladea"}));
+    EXPECT_TRUE(packagesOf({"firefox"}).empty());
+
+    // The repository of an app comes with its key, and a launcher is only
+    // for the app it starts.
+    for (const App& app : apps()) {
+        EXPECT_EQ(app.source.empty(), app.key.empty()) << app.id;
+        EXPECT_FALSE(app.packages.empty()) << app.id;
+        EXPECT_TRUE(app.launcher.empty() || app.launcher == app.id) << app.id;
+    }
 }

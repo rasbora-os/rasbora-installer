@@ -115,13 +115,6 @@ TEST(Plan, unsquashfsProgress)
     EXPECT_FALSE(plan::unsquashfsProgress("140"));
 }
 
-TEST(Plan, packageList)
-{
-    EXPECT_EQ(plan::packageList("# Downloaded while installing\nclaude-desktop\n\n  claude-code \n"),
-              (std::vector<std::string> {"claude-desktop", "claude-code"}));
-    EXPECT_TRUE(plan::packageList("").empty());
-}
-
 TEST(Plan, aptProgress)
 {
     EXPECT_DOUBLE_EQ(*plan::aptProgress("dlstatus:3:50.0000:Retrieving file 3 of 9"), 0.25);

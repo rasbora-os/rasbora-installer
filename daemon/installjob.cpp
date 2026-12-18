@@ -29,9 +29,10 @@ namespace strings = cutefish::base::strings;
 
 // How much of the whole each stage has done when it ends.
 static constexpr double kPrepared = 0.04;
-static constexpr double kCopied = 0.70;
-static constexpr double kConfigured = 0.82;
-static constexpr double kBootable = 0.92;
+static constexpr double kCopied = 0.60;
+static constexpr double kConfigured = 0.68;
+static constexpr double kBootable = 0.74;
+static constexpr double kAppsInstalled = 0.94;
 
 // What every command runs with, the install's own and not the service's.
 static const char* const kEnvironment[] = {
@@ -129,7 +130,16 @@ bool InstallJob::install()
     if (!installBootloader())
         return false;
 
-    progress(installer::kStageFinish, kBootable);
+    const std::vector<std::string> extra = plan::packageList(file::read(m_paths.extraPackages).value_or(""));
+    if (!extra.empty()) {
+        progress(installer::kStageApps, kBootable);
+        // The system works without them, and installs them itself later.
+        if (!installExtraPackages(extra))
+            log("Left out " + strings::join(extra, " ") + ": " + m_error + '\n');
+        m_error.clear();
+    }
+
+    progress(installer::kStageFinish, kAppsInstalled);
     if (!chroot({"update-initramfs", "-u", "-k", "all"}))
         return false;
     copyLog();
@@ -494,6 +504,41 @@ bool InstallJob::installPackagesFromMedium(const std::vector<std::string>& packa
         if (entry.path().filename().string().starts_with("_run_live_medium_"))
             fs::remove(entry.path(), error);
     }
+    return installed;
+}
+
+// Downloads them with the live system's name servers.
+bool InstallJob::installExtraPackages(const std::vector<std::string>& packages)
+{
+    const std::string resolvConf = inTarget("/etc/resolv.conf");
+    std::error_code error;
+    const bool wasLink = fs::is_symlink(resolvConf, error);
+    const fs::path link = wasLink ? fs::read_symlink(resolvConf, error) : fs::path();
+    const std::optional<std::string> original = wasLink ? std::nullopt : file::read(resolvConf);
+    fs::remove(resolvConf, error);
+    if (!writeFile(resolvConf, file::read("/etc/resolv.conf").value_or("")))
+        return false;
+
+    const std::vector<std::string> patient {"-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30",
+                                            "-o", "Acquire::https::Timeout=30"};
+    std::vector<std::string> update {"apt-get"};
+    update.insert(update.end(), patient.begin(), patient.end());
+    update.push_back("update");
+    std::vector<std::string> install {"chroot", m_paths.target, "apt-get", "-o", "APT::Status-Fd=1"};
+    install.insert(install.end(), patient.begin(), patient.end());
+    install.insert(install.end(), {"--yes", "install"});
+    install.insert(install.end(), packages.begin(), packages.end());
+    const auto installing = [this](std::string_view line) {
+        if (const std::optional<double> fraction = plan::aptProgress(line))
+            progress(installer::kStageApps, kBootable + (kAppsInstalled - kBootable) * *fraction);
+    };
+    const bool installed = chroot(update) && exec(install, {}, installing);
+
+    fs::remove(resolvConf, error);
+    if (wasLink)
+        fs::create_symlink(link, resolvConf, error);
+    else if (original)
+        writeFile(resolvConf, *original);
     return installed;
 }
 

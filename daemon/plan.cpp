@@ -257,6 +257,30 @@ std::optional<double> unsquashfsProgress(std::string_view line)
     return *percent / 100.0;
 }
 
+std::vector<std::string> packageList(std::string_view listFile)
+{
+    std::vector<std::string> packages;
+    for (const std::string& line : strings::split(listFile, '\n')) {
+        const std::string_view name = strings::trimmed(line);
+        if (!name.empty() && !name.starts_with('#'))
+            packages.emplace_back(name);
+    }
+    return packages;
+}
+
+std::optional<double> aptProgress(std::string_view line)
+{
+    double done = 0;
+    if (line.starts_with("pmstatus:"))
+        done = 0.5;
+    else if (!line.starts_with("dlstatus:"))
+        return std::nullopt;
+    const std::optional<double> percent = strings::toDouble(strings::section(line, ':', 2, 2));
+    if (!percent || *percent < 0 || *percent > 100)
+        return std::nullopt;
+    return done + *percent / 200;
+}
+
 std::string codename(std::string_view osRelease)
 {
     for (const std::string& line : strings::split(osRelease, '\n')) {

@@ -21,6 +21,7 @@ inline constexpr char kStagePrepare[] = "prepare";
 inline constexpr char kStageCopy[] = "copy";
 inline constexpr char kStageConfigure[] = "configure";
 inline constexpr char kStageBootloader[] = "bootloader";
+inline constexpr char kStageApps[] = "apps";
 inline constexpr char kStageFinish[] = "finish";
 
 // What Install takes. Without a partition plan the whole disk is erased.

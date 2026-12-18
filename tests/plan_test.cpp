@@ -115,6 +115,22 @@ TEST(Plan, unsquashfsProgress)
     EXPECT_FALSE(plan::unsquashfsProgress("140"));
 }
 
+TEST(Plan, packageList)
+{
+    EXPECT_EQ(plan::packageList("# Downloaded while installing\nclaude-desktop\n\n  claude-code \n"),
+              (std::vector<std::string> {"claude-desktop", "claude-code"}));
+    EXPECT_TRUE(plan::packageList("").empty());
+}
+
+TEST(Plan, aptProgress)
+{
+    EXPECT_DOUBLE_EQ(*plan::aptProgress("dlstatus:3:50.0000:Retrieving file 3 of 9"), 0.25);
+    EXPECT_DOUBLE_EQ(*plan::aptProgress("pmstatus:claude-desktop:100:Installed claude-desktop"), 1);
+    EXPECT_DOUBLE_EQ(*plan::aptProgress("pmstatus:dpkg-exec:0:Running dpkg"), 0.5);
+    EXPECT_FALSE(plan::aptProgress("Setting up claude-code (2.1.0) ..."));
+    EXPECT_FALSE(plan::aptProgress("dlstatus:1:abc:Retrieving"));
+}
+
 TEST(Plan, codename)
 {
     EXPECT_EQ(plan::codename("PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nVERSION_CODENAME=trixie\n"), "trixie");

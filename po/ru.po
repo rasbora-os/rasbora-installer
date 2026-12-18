@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Установка загрузчика…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Установка приложений…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Завершение…"
 

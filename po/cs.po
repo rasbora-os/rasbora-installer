@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Instalace zavaděče…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Instalace aplikací…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Dokončování…"
 

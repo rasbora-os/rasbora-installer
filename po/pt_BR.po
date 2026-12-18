@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Instalando o carregador de inicialização…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Instalando aplicativos…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Finalizando…"
 

@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "正在安装引导加载程序…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "正在安装应用…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "正在完成…"
 

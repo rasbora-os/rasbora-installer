@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "ブートローダをインストール中…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "アプリをインストール中…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "終了処理中…"
 

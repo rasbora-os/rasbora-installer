@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Önyükleyici yükleniyor…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Uygulamalar yükleniyor…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Tamamlanıyor…"
 

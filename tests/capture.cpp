@@ -256,6 +256,8 @@ int main(int argc, char** argv)
     window.progressPage()->setProgress(installer::kStageCopy, 0.42);
     window.showStep(InstallerWindow::Step::Progress);
     save("6-progress");
+    window.progressPage()->setProgress(installer::kStageApps, 0.84);
+    save("6-progress-apps");
 
     window.resultPage()->setSucceeded();
     window.showStep(InstallerWindow::Step::Result);

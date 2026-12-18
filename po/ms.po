@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Memasang pemuat but…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Memasang aplikasi…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Menyelesaikan…"
 

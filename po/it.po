@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Installazione del boot loader…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Installazione delle app…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Completamento…"
 

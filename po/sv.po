@@ -339,6 +339,10 @@ msgid "Installing the boot loader…"
 msgstr "Installerar starthanteraren..."
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Installerar appar…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Avslutar..."
 

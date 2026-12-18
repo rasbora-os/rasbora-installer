@@ -14,7 +14,8 @@
 
 // Puts the live system on a disk: partitions it as planned, formats and mounts
 // the partitions, copies the live image, sets up the user and the machine,
-// swaps the live packages for a boot loader and unmounts everything again.
+// swaps the live packages for a boot loader, downloads the extra packages and
+// unmounts everything again.
 // Runs commands one after the other and blocks, so it belongs on a thread of
 // its own.
 class InstallJob
@@ -27,6 +28,9 @@ public:
         std::string medium = "/run/live/medium";
         std::string target = "/run/cutefish-installer/target";
         std::string log = "/var/log/cutefish-installer.log";
+        // The packages to download from the system's repositories into the
+        // installed system, one to a line; without network they are left out.
+        std::string extraPackages = "/etc/cutefish-installer/extra-packages";
         // Off, the firmware's boot entries stay as they are; only the
         // removable media path boots the disk.
         bool nvram = true;
@@ -59,6 +63,7 @@ private:
     bool removeLivePackages();
     bool installBootloader();
     bool installPackagesFromMedium(const std::vector<std::string>& packages);
+    bool installExtraPackages(const std::vector<std::string>& packages);
     void copyLog();
     void unmountAll();
 

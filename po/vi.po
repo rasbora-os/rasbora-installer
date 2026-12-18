@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Đang cài đặt trình nạp khởi động…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Đang cài đặt ứng dụng…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Đang hoàn tất…"
 

@@ -314,6 +314,10 @@ msgid "Installing the boot loader…"
 msgstr "جارٍ تثبيت محمّل الإقلاع…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "جارٍ تثبيت التطبيقات…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "جارٍ الإنهاء…"
 

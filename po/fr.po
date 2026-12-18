@@ -313,6 +313,10 @@ msgid "Installing the boot loader…"
 msgstr "Installation du chargeur d'amorçage…"
 
 #: src/pages.cpp
+msgid "Installing apps…"
+msgstr "Installation des applications…"
+
+#: src/pages.cpp
 msgid "Finishing…"
 msgstr "Finalisation…"
 

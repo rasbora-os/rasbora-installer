@@ -966,6 +966,8 @@ void ProgressPage::setProgress(const std::string& stage, double fraction)
         text = tr("Setting up your account and settings…");
     else if (stage == installer::kStageBootloader)
         text = tr("Installing the boot loader…");
+    else if (stage == installer::kStageApps)
+        text = tr("Installing apps…");
     else if (stage == installer::kStageFinish)
         text = tr("Finishing…");
     m_stageText->setText(text);
